@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>밤사이 헤드라인</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--sub:#7b818c;--line:#e6e8ec;--accent:#2f5bea;--chip:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#111316;--card:#1a1d21;--ink:#eceef1;--sub:#8b919b;--line:#2a2e34;--accent:#7c9cff;--chip:#1a1d21}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.date{color:var(--sub);font-size:14px}
+h1{margin:2px 0 0;font-size:24px;letter-spacing:-.02em}
+h1 small{font-size:14px;color:var(--sub);font-weight:500;margin-left:6px}
+.view{display:flex;background:var(--line);border-radius:10px;padding:3px}
+.view button{border:0;background:none;color:var(--sub);font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;cursor:pointer}
+.view button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.days{display:flex;gap:6px;overflow-x:auto;margin:0 0 18px;padding-bottom:2px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days a{flex:none;padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--ink);
+  text-decoration:none;font-size:14px;border:1px solid var(--line)}
+.days a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.groups{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:860px){.groups{grid-template-columns:1fr 1fr;align-items:start}}
+section{background:var(--card);border-radius:14px;padding:4px 18px 6px;border:1px solid var(--line)}
+h2{font-size:15px;margin:14px 0 2px;display:flex;justify-content:space-between}
+h2 span{color:var(--sub);font-weight:400;font-size:13px}
+ol{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line)}
+h2+ol li:first-child{border-top:0}
+li a{display:block;padding:12px 0;color:inherit;text-decoration:none}
+li a:hover .t{color:var(--accent);text-decoration:underline}
+li a:visited .t{color:var(--sub)}
+.t{font-weight:600;font-size:16.5px;line-height:1.5}
+.m{display:block;color:var(--sub);font-size:13px;margin-top:3px}
+/* 목록형: 언론사 · 제목 · 시간을 한 줄로 촘촘하게 */
+body.compact section{border-radius:10px;padding:2px 16px 4px}
+body.compact h2{margin:10px 0 2px;font-size:14px}
+body.compact li a{display:flex;gap:10px;align-items:baseline;padding:8px 0}
+body.compact .t{flex:1;min-width:0;font-weight:500;font-size:15px}
+body.compact .m{order:-1;margin:0;flex:none;width:76px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.compact .m .tm{display:none}
+body.compact .tm2{display:inline;flex:none;color:var(--sub);font-size:12.5px}
+.tm2{display:none}
+@media (min-width:860px){body.compact .groups{grid-template-columns:1fr;max-width:900px}
+  body.compact .m{width:96px}}
+@media (max-width:600px){body.compact li a{display:block;padding:9px 0}
+  body.compact .m{display:block;width:auto;margin-top:1px}
+  body.compact .m .tm{display:inline}
+  body.compact .tm2{display:none}}
+footer{margin-top:22px;color:var(--sub);font-size:12px}
+section:not(.open) li.more{display:none}
+.morebtn{display:block;width:100%;margin:2px 0 8px;padding:9px 0;border:0;border-top:1px solid var(--line);
+  background:none;color:var(--sub);font:inherit;font-size:13.5px;cursor:pointer}
+.morebtn:hover{color:var(--ink)}
+/* 관심종목 차트 (상승 빨강, 하락 파랑) */
+:root{--up:#e03131;--down:#1c6fd6}
+@media (prefers-color-scheme:dark){:root{--up:#ff6b6b;--down:#4dabf7}}
+.h3{font-size:15px;margin:0 0 10px}
+.stocks{display:grid;gap:14px;grid-template-columns:1fr;margin-bottom:26px}
+@media (min-width:860px){.stocks{grid-template-columns:1fr 1fr}}
+.stock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px}
+.stock .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stock .nm{font-weight:700;font-size:16px}
+.stock .nm a{color:inherit;text-decoration:none}
+.stock .nm a:hover{text-decoration:underline}
+.stock .sym{color:var(--sub);font-size:12px;margin-left:4px;font-weight:400}
+.stock .px{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.stock .chg{font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.stock .ov{font-size:12.5px;color:var(--sub);margin-top:4px;font-variant-numeric:tabular-nums}
+.stock .ov b{font-weight:600}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 22px}
+.sum span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum span i{font-style:normal;color:var(--sub);margin-right:6px}
+@media (max-width:600px){.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .sum span{display:flex;flex-direction:column;padding:6px 9px;font-size:13.5px}
+  .sum span i{margin:0 0 1px;font-size:11.5px}.sum span b{font-size:12px}}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--sub)}
+.tabs{display:flex;gap:4px;margin:8px 0 4px}
+.tabs button{border:0;background:none;color:var(--sub);font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--line);color:var(--ink);font-weight:600}
+.chart{position:relative;height:150px;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:100%}
+.tip{position:absolute;top:0;pointer-events:none;font-size:11.5px;background:var(--card);border:1px solid var(--line);
+  border-radius:6px;padding:2px 6px;white-space:nowrap;transform:translateX(-50%);display:none;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;color:var(--sub);font-size:11px;margin-top:2px;font-variant-numeric:tabular-nums}
+.night{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;margin-bottom:26px}
+.night .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.night .big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.night .chg{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.night table{border-collapse:collapse;margin:10px 0 6px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.night th{color:var(--sub);font-weight:400;text-align:left;padding:2px 14px 2px 0}
+.night td{padding:2px 18px 2px 0;font-weight:600}
+.night svg{display:block;width:100%;height:120px;margin-top:6px}
+.night .note{color:var(--sub);font-size:12px;margin-top:6px}
+.night th,.night td{white-space:nowrap}
+.night .lv{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+.night .tg th{font-weight:600}
+.night .tg th.up{color:var(--up)} .night .tg th.down{color:var(--down)}
+@media (max-width:480px){.night table{font-size:12.5px}.night th{padding-right:9px}.night td{padding-right:9px}
+  .night .asof{display:none}.night .big{font-size:25px}}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem('view')==='compact')document.body.classList.add('compact')}catch(e){}</script>
+<main>
+<header><div><div class="date">12월 24일 (목)</div><h1>밤사이 헤드라인<small>48개</small></h1></div><div class="view" role="group" aria-label="보기 방식"><button type="button" data-v="card">카드형</button><button type="button" data-v="compact">목록형</button></div></header>
+<nav class="days" aria-label="날짜"><a href="2026-12-24.html" class="on">12/24 목</a><a href="2026-12-23.html">12/23 수</a><a href="2026-12-22.html">12/22 화</a><a href="2026-12-21.html">12/21 월</a><a href="2026-12-18.html">12/18 금</a></nav>
+<div class="sum"><span><i>코스피</i>5,250.94 <b class="up">▲0.53%</b></span><span><i>코스닥</i>736.14 <b class="down">▼1.09%</b></span><span><i>원/달러</i>1,334.38 <b class="down">▼0.15%</b></span><span><i>나스닥</i>25,029 <b class="up">▲1.14%</b></span><span><i>S&amp;P 500</i>7,378.44 <b class="up">▲0.82%</b></span></div>
+<h2 class="h3">관심종목</h2><div class="stocks">
+<div class="stock" data-i="0"><div class="top"><div class="nm"><a href="https://finance.naver.com/item/main.naver?code=005930" target="_blank" rel="noopener">삼성전자</a><span class="sym">005930.KS</span></div><div><div class="px"></div><div class="chg"></div></div></div><div class="ov">밤사이 해외 추정 <b class="up">182,890 ▲1.16%</b> · 12/24 12:00 기준 (Hyperliquid SMSN)</div><div class="tabs"><button data-r="1d">1일</button><button data-r="1m">1개월</button><button data-r="3m">3개월</button><button data-r="1y">1년</button></div><div class="chart"><div class="tip"></div></div><div class="axis"><span></span><span></span></div></div>
+<div class="stock" data-i="1"><div class="top"><div class="nm"><a href="https://finance.naver.com/item/main.naver?code=000660" target="_blank" rel="noopener">SK하이닉스</a><span class="sym">000660.KS</span></div><div><div class="px"></div><div class="chg"></div></div></div><div class="ov">밤사이 해외 추정 <b class="down">1,176,376 ▼0.05%</b> · 12/24 12:00 기준 (Hyperliquid SKHX)</div><div class="tabs"><button data-r="1d">1일</button><button data-r="1m">1개월</button><button data-r="3m">3개월</button><button data-r="1y">1년</button></div><div class="chart"><div class="tip"></div></div><div class="axis"><span></span><span></span></div></div>
+</div>
+<script type="application/json" id="stock-data">[{"p":180800,"kr":true,"i":[[1798070400,183000],[1798070700,183000],[1798071000,182700],[1798071300,182800],[1798071600,183800],[1798071900,183100],[1798072200,183800],[1798072500,183100],[1798072800,182700],[1798073100,182000],[1798073400,181900],[1798073700,181900],[1798074000,181700],[1798074300,182300],[1798074600,182600],[1798074900,182900],[1798075200,183000],[1798075500,182700],[1798075800,183300],[1798076100,183400],[1798076400,183500],[1798076700,183500],[1798077000,183500],[1798077300,183400],[1798077600,183300],[1798077900,182900],[1798078200,183300],[1798078500,183200],[1798078800,183200],[1798079100,183600],[1798079400,183200],[1798079700,183100],[1798079808,183200]],"d":[[1766534400,111100],[1766707200,117000],[1766966400,119500],[1767052800,119900],[1767312000,128500],[1767571200,138100],[1767657600,138900],[1767744000,141000],[1767830400,138800],[1767916800,139000],[1768176000,138800],[1768262400,137600],[1768348800,140300],[1768435200,143900],[1768521600,148900],[1768780800,149300],[1768867200,145200],[1768953600,149500],[1769040000,152300],[1769126400,152100],[1769385600,152100],[1769472000,159500],[1769558400,162400],[1769644800,160700],[1769731200,160500],[1769990400,150400],[1770076800,167500],[1770163200,169100],[1770249600,159300],[1770336000,158600],[1770595200,166400],[1770681600,165800],[1770768000,167800],[1770854400,178600],[1770940800,181200],[1771459200,190000],[1771545600,190100],[1771804800,193000],[1771891200,200000],[1771977600,203500],[1772064000,218000],[1772150400,216500],[1772496000,195100],[1772582400,172200],[1772668800,191600],[1772755200,188200],[1773014400,173500],[1773100800,187900],[1773187200,190000],[1773273600,187900],[1773360000,183500],[1773619200,188700],[1773705600,193900],[1773792000,208500],[1773878400,200500],[1773964800,199400],[1774224000,186300],[1774310400,189700],[1774396800,189000],[1774483200,180100],[1774569600,180100],[1774828800,176300],[1774915200,167200],[1775001600,189650],[1775088000,178400],[1775174400,186200],[1775433600,193100],[1775520000,196500],[1775606400,210500],[1775692800,204000],[1775779200,206000],[1776038400,201000],[1776124800,206500],[1776211200,211000],[1776297600,217500],[1776384000,216000],[1776643200,214500],[1776729600,219000],[1776816000,217500],[1776902400,224500],[1776988800,219500],[1777248000,224500],[1777334400,222000],[1777420800,226000],[1777507200,220500],[1777852800,232500],[1778025600,266000],[1778112000,271500],[1778198400,268500],[1778457600,285500],[1778544000,279000],[1778630400,284000],[1778716800,296000],[1778803200,270500],[1779062400,281000],[1779148800,275500],[1779235200,276000],[1779321600,299500],[1779408000,292500],[1779753600,299000],[1779840000,307000],[1779926400,299500],[1780012800,317000],[1780272000,349000],[1780358400,360500],[1780531200,351500],[1780617600,329000],[1780876800,295500],[1780963200,322000],[1781049600,302500],[1781136000,299000],[1781222400,322500],[1781481600,337000],[1781568000,343000],[1781654400,346500],[1781740800,362500],[1781827200,354000],[1782086400,353500],[1782172800,310000],[1782259200,340500],[1782345600,358500],[1782432000,339500],[1782691200,323000],[1782777600,334000],[1782864000,314500],[1782950400,286000],[1783036800,309500],[1783296000,318000],[1783382400,296000],[1783468800,277500],[1783555200,278000],[1783641600,285000],[1783900800,254500],[1783987200,263000],[1784073600,279500],[1784160000,255000],[1784505600,244000],[1784592000,259000],[1784678400,260500],[1784764800,270000],[1784851200,249500],[1785110400,254000],[1785196800,220000],[1785283200,208500],[1785369600,207000],[1785456000,262500],[1785715200,239500],[1785801600,240000],[1785888000,246000],[1785974400,230500],[1786060800,231000],[1786320000,230000],[1786406400,239500],[1786492800,255500],[1786579200,268000],[1786665600,274500],[1787011200,268500],[1787097600,247500],[1787184000,271000],[1787270400,281500],[1787529600,257000],[1787616000,257000],[1787702400,261500],[1787788800,266000],[1787875200,257000],[1788134400,260000],[1788220800,261000],[1788307200,250500],[1788393600,250000],[1788480000,255500],[1788739200,270000],[1788825600,269500],[1788912000,269500],[1788998400,269000],[1789084800,259500],[1789344000,249000],[1789430400,248500],[1789516800,253500],[1789603200,252500],[1789689600,261000],[1789948800,274000],[1790035200,276500],[1790121600,285500],[1790553600,270000],[1790640000,272500],[1790726400,268500],[1790812800,276000],[1790899200,276000],[1791244800,272000],[1791331200,268500],[1791417600,262000],[1791763200,250500],[1791849600,232000],[1791936000,232000],[1792022400,210000],[1792108800,215500],[1792368000,218000],[1792454400,211500],[1792540800,223500],[1792627200,214500],[1792713600,215500],[1792972800,213000],[1793059200,222000],[1793145600,242000],[1793232000,232000],[1793318400,225000],[1793577600,229000],[1793664000,219500],[1793750400,218000],[1793836800,201500],[1793923200,188700],[1794182400,189900],[1794268800,198900],[1794355200,206000],[1794441600,208000],[1794528000,206000],[1794787200,196800],[1794873600,190300],[1794960000,194700],[1795046400,196900],[1795132800,183100],[1795392000,177500],[1795478400,189400],[1795564800,170700],[1795651200,171300],[1795737600,179100],[1795996800,191700],[1796083200,193200],[1796169600,195500],[1796256000,201000],[1796342400,188800],[1796601600,185500],[1796688000,187000],[1796774400,182400],[1796860800,186900],[1796947200,175900],[1797206400,175500],[1797292800,171700],[1797379200,174000],[1797465600,179000],[1797552000,178100],[1797811200,185600],[1797897600,178900],[1797984000,180800],[1798070400,183200]]},{"p":1177000,"kr":true,"i":[[1798070400,1194000],[1798070700,1193000],[1798071000,1193500],[1798071300,1195500],[1798071600,1203000],[1798071900,1196500],[1798072200,1194000],[1798072500,1188000],[1798072800,1183000],[1798073100,1182000],[1798073400,1179000],[1798073700,1176000],[1798074000,1173000],[1798074300,1176000],[1798074600,1179000],[1798074900,1180000],[1798075200,1184000],[1798075500,1180000],[1798075800,1187000],[1798076100,1188000],[1798076400,1189000],[1798076700,1190000],[1798077000,1188000],[1798077300,1184000],[1798077600,1181000],[1798077900,1178000],[1798078200,1180000],[1798078500,1178000],[1798078800,1176000],[1798079100,1180000],[1798079400,1177000],[1798079700,1176000],[1798079808,1176000]],"d":[[1766534400,588000],[1766707200,599000],[1766966400,640000],[1767052800,651000],[1767312000,677000],[1767571200,696000],[1767657600,726000],[1767744000,742000],[1767830400,756000],[1767916800,744000],[1768176000,749000],[1768262400,738000],[1768348800,742000],[1768435200,749000],[1768521600,756000],[1768780800,764000],[1768867200,743000],[1768953600,740000],[1769040000,755000],[1769126400,767000],[1769385600,736000],[1769472000,800000],[1769558400,841000],[1769644800,861000],[1769731200,909000],[1769990400,830000],[1770076800,907000],[1770163200,900000],[1770249600,842000],[1770336000,839000],[1770595200,887000],[1770681600,876000],[1770768000,860000],[1770854400,888000],[1770940800,880000],[1771459200,894000],[1771545600,949000],[1771804800,951000],[1771891200,1005000],[1771977600,1018000],[1772064000,1099000],[1772150400,1061000],[1772496000,939000],[1772582400,849000],[1772668800,941000],[1772755200,924000],[1773014400,836000],[1773100800,938000],[1773187200,955000],[1773273600,930000],[1773360000,910000],[1773619200,974000],[1773705600,970000],[1773792000,1056000],[1773878400,1013000],[1773964800,1007000],[1774224000,933000],[1774310400,986000],[1774396800,995000],[1774483200,933000],[1774569600,933000],[1774828800,873000],[1774915200,807000],[1775001600,897000],[1775088000,830000],[1775174400,876000],[1775433600,886000],[1775520000,916000],[1775606400,1033000],[1775692800,998000],[1775779200,1027000],[1776038400,1040000],[1776124800,1103000],[1776211200,1136000],[1776297600,1155000],[1776384000,1128000],[1776643200,1166000],[1776729600,1224000],[1776816000,1223000],[1776902400,1225000],[1776988800,1222000],[1777248000,1292000],[1777334400,1300000],[1777420800,1293000],[1777507200,1286000],[1777852800,1447000],[1778025600,1601000],[1778112000,1654000],[1778198400,1686000],[1778457600,1880000],[1778544000,1835000],[1778630400,1976000],[1778716800,1970000],[1778803200,1819000],[1779062400,1840000],[1779148800,1745000],[1779235200,1745000],[1779321600,1940000],[1779408000,1941000],[1779753600,2052000],[1779840000,2243000],[1779926400,2289000],[1780012800,2333000],[1780272000,2363000],[1780358400,2360000],[1780531200,2298000],[1780617600,2070000],[1780876800,1911000],[1780963200,2215000],[1781049600,2048000],[1781136000,2101000],[1781222400,2150000],[1781481600,2288000],[1781568000,2382000],[1781654400,2521000],[1781740800,2685000],[1781827200,2764000],[1782086400,2919000],[1782172800,2555000],[1782259200,2621000],[1782345600,2917000],[1782432000,2673000],[1782691200,2628000],[1782777600,2650000],[1782864000,2560000],[1782950400,2187000],[1783036800,2425000],[1783296000,2343000],[1783382400,2201000],[1783468800,2076000],[1783555200,2186000],[1783641600,2180000],[1783900800,1845000],[1783987200,1913000],[1784073600,2082000],[1784160000,1842000],[1784505600,1764000],[1784592000,1836000],[1784678400,1830000],[1784764800,1919000],[1784851200,1759000],[1785110400,1816000],[1785196800,1550000],[1785283200,1401000],[1785369600,1322000],[1785456000,1718000],[1785715200,1567000],[1785801600,1577000],[1785888000,1668000],[1785974400,1495000],[1786060800,1422000],[1786320000,1420000],[1786406400,1425000],[1786492800,1504000],[1786579200,1593000],[1786665600,1645000],[1787011200,1662000],[1787097600,1500000],[1787184000,1691000],[1787270400,1730000],[1787529600,1671000],[1787616000,1678000],[1787702400,1688000],[1787788800,1730000],[1787875200,1653000],[1788134400,1674000],[1788220800,1693000],[1788307200,1613000],[1788393600,1596000],[1788480000,1647000],[1788739200,1783000],[1788825600,1793000],[1788912000,1856000],[1788998400,1853000],[1789084800,1812000],[1789344000,1697000],[1789430400,1690000],[1789516800,1759000],[1789603200,1745000],[1789689600,1857000],[1789948800,1868000],[1790035200,1840000],[1790121600,1862000],[1790553600,1768000],[1790640000,1765000],[1790726400,1776000],[1790812800,1833000],[1790899200,1841000],[1791244800,1773000],[1791331200,1723000],[1791417600,1681000],[1791763200,1605000],[1791849600,1443000],[1791936000,1419000],[1792022400,1262000],[1792108800,1272000],[1792368000,1277000],[1792454400,1223000],[1792540800,1294000],[1792627200,1223000],[1792713600,1277000],[1792972800,1275000],[1793059200,1341000],[1793145600,1487000],[1793232000,1526000],[1793318400,1418000],[1793577600,1472000],[1793664000,1398000],[1793750400,1396000],[1793836800,1264000],[1793923200,1132000],[1794182400,1136000],[1794268800,1212000],[1794355200,1277000],[1794441600,1254000],[1794528000,1216000],[1794787200,1120000],[1794873600,1098000],[1794960000,1144000],[1795046400,1183000],[1795132800,1113000],[1795392000,1085000],[1795478400,1158000],[1795564800,1030000],[1795651200,1053000],[1795737600,1110000],[1795996800,1237000],[1796083200,1260000],[1796169600,1291000],[1796256000,1337000],[1796342400,1253000],[1796601600,1234000],[1796688000,1270000],[1796774400,1229000],[1796860800,1268000],[1796947200,1165000],[1797206400,1191000],[1797292800,1155000],[1797379200,1176000],[1797465600,1224000],[1797552000,1225000],[1797811200,1247000],[1797897600,1182000],[1797984000,1177000],[1798070400,1176000]]}]</script>
+<h2 class="h3">헤드라인</h2>
+<div class="groups">
+<section><h2>미국 증시<span>12</span></h2><ol>
+<li><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5BRnlVZDRicmozcUMzc0dHZ09GcEo2eWZPNk50VGRPb0sxREFsMWg5QUcxSU5GYVJlb29pbE9ndjQ5QmlUbGFYTFF2anFHVXhrVlJQaVQ3WTQyblVvNnNwc25OQUxKOEE?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕증시, 동반 상승 마감…다우 5만선 회복</span><span class="m">연합뉴스TV<span class="tm"> · 08:06</span></span><span class="tm2">08:06</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE40N2thQ0k3T1FlMWNHMVZHbFlVMHB1T0ZvaFJYdW1RTnlkbUtwR1Nzb3lzVGF0YTBOWUFHTG1MZ1E3dTE0Ui15NFo4U3JUM2FrcFpmYnQ5d3J2SjjSAWBBVV95cUxNMHo1V2xYWHY3Y2w2czJMaEVPRDEzR2VrNE5MalFZRnJ5NkhzMUt0OWIzc0tSOXpsd0g3Vkh3Y29BNGtFU25rbmpzcXpZZzhEWGkwRjZyMnliOUo0Tzd2NHc?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕증시, 기술주 강세에 반등…엔비디아 4%↑·앤트로픽 11%↑(종합)</span><span class="m">연합뉴스<span class="tm"> · 07:25</span></span><span class="tm2">07:25</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1lWXUwaUZzbl9WbkZxNG9TaFpLM2czNG1FczVQTVZvNHVLUWRyclpaMWJKVlNZWHl0OVZVeDVsdjVzNFZVYWptRGVqLTFZZlF3eXZxNHBjVUx4aEFWTmxxalZSaVZOdWVTWFlRTGZ1ZUo?oc=5" target="_blank" rel="noopener"><span class="t">트럼프 '반도체 규제' 제동에 랠리 재개…3대 지수↑</span><span class="m">연합인포맥스<span class="tm"> · 06:29</span></span><span class="tm2">06:29</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhci1VYTFhRWtDVDVFUFpTYXZWdTZqdXRNUnluc2I3TldfWnluc3RSMllhdXZDTy1hVTBiYWl4NFByN3phMHgxbnZtbEdiOUlZNndLdTdOQU9NRDA?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕 증시, 기술주 강세에 하루 만에 반등…나스닥 1.1%↑</span><span class="m">KBS 뉴스<span class="tm"> · 06:40</span></span><span class="tm2">06:40</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMib0FVX3lxTE1Ub05lTVZpbi0zamVyT2FnendzcnRDelZ4bUlYTDhJOFpaUnJ2SmIxRjhuM0hiWmxka0s3LWlncTFhNGtlTG81cWNEVHlSRDZIaWIzLTA3M1EwY3VjMW1BVU5EXzNRVjU5UjhrVXF2bw?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕증시 AI 기술주 강세에 하루 만에 반등…3대 지수 모두 상승</span><span class="m">전남일보|진일보<span class="tm"> · 08:06</span></span><span class="tm2">08:06</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFBvUGh2MlNLcG1nTmJYWXJSSmVZa1NqYVowUnJPYVJhTTZlOTY5bXBjYkdnVDdzVFd2cTA3cjBpYm82RmZjS0x5eU1VT1FmX3gwd0RSRzFkbkx1YjNxMzJFM1UxQnlSUGgyUENJWDBhVnVMR0JueUE?oc=5" target="_blank" rel="noopener"><span class="t">'월가의 아인슈타인'이 본 연말 증시...미국 근원 물가 3년 만에 최고</span><span class="m">YTN<span class="tm"> · 08:56</span></span><span class="tm2">08:56</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPSkwtVm1xbVJSRmxOV21PdElWWi0tVUtjdFlZWl9KMWtUc09lVWhKekJ3ZHJNdER1QXExWEtJeXQtTHdKNFEtVnNXSERwRU5SRGdCQWY5Mzg0WW01MjFMVzEtYkNKQUprSHFXYU1GNV8yQVM5cUpUNmRhN2dYNU9hcm42N0pMZHlC?oc=5" target="_blank" rel="noopener"><span class="t">미·중 무역 휴전에 엔비디아 4% 급등… 뉴욕 증시 다우지수 5만선 탈환</span><span class="m">조선일보<span class="tm"> · 06:33</span></span><span class="tm2">06:33</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uQ3p1U3otRlIySVdiUlN4UEY5U0JiWk52aFhyeGdjYXR6YldqT1BwMXJWTGVXd25HZ1A4X0RqRmZjRkEwNXV1Ulg5TlNwYUdxR2FmUVV4Z1lUVFnSAWBBVV95cUxQVnRKeFJLTlhiVmkzTUlwOVI2cVJ1OVhRYXFUNERsdVJpTFdKYmlhODNvcjd5YlBtbnlOYWpIMks2alliS0ZwNks1UGh2cG1lM0VEOHJTSzJudWk4SXUxbGI?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕증시, PCE 소화하며 상승 출발</span><span class="m">연합뉴스<span class="tm"> · 00:01</span></span><span class="tm2">00:01</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1JNzJZMzZIVWMtQ3U2UzkxaXpNb0QxRUpScmE0T1p1WGswM1dGdFZtcXI5XzAwMm9aV1cyZ1pCQjM5cGZwakJ5UGZLS2ZrN2I3UnNDSFpWcTJkYlZsYUlzRFc2bHM?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕증시, 엔비디아 4%대 반등에 나스닥 2만5000선 회복</span><span class="m">디지털데일리<span class="tm"> · 06:33</span></span><span class="tm2">06:33</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTFAydHE4eE0ydnM4MlRTbjhDTG85cmdzUXIwQXdZUFk4eVAycV9YbGZxaXhqOFZxRjZlX0lXMXh5UzFkSHVCdTNHUEFGS3RhR1lJSjNuU0pCcWdQWUV2Qmcw?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕증시, 반도체주 반등에 ‘산타랠리’ 기대…나스닥 1.14%↑</span><span class="m">조세일보<span class="tm"> · 08:26</span></span><span class="tm2">08:26</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hQ1dXTHU3WVFIdlVaZFdRck5XbnlpektxbkMyTjVaaGtvTU5iSnFPMmlyZmtubnp6YTJaQzZVMHJnQmRPdEVYQTRySlRjbEZ6eVVTX0VicWNrQXdK?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕증시, 엔비디아 따라 반등…뜨거운 물가에 산타 랠리 '불안'</span><span class="m">뉴스핌<span class="tm"> · 06:31</span></span><span class="tm2">06:31</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE5tOFp2djZkTEYyVTdlemYtWnhvY2tpU0h0aGw5QUVZRk1rMXNkaXZ1VnZLcUpmclFSRGhaT0paTWxLT0NvZUJ4Y2wzOGhxcjY5cXfSAVNBVV95cUxNSDBFbnNUbEM1QUNLSGNjNnVLUWl5VHVvaWhYM2w3TDhpRUZ6TVN1S2NJZkpKMV80WXFPYnItc2s5U2ZhX0ZyWFBTNzV2ZVlOVnRtaw?oc=5" target="_blank" rel="noopener"><span class="t">뉴욕 증시, 기술주 강세에 반등...미중, 관세휴전 6개월 연장 [데일리국제금융]</span><span class="m">서울경제<span class="tm"> · 06:42</span></span><span class="tm2">06:42</span></a></li>
+</ol><button type="button" class="morebtn" data-n="6">더보기 6개</button></section>
+<section><h2>국내 증시<span>12</span></h2><ol>
+<li><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5YWmJCRXp6TVdPdHh4emNsSm8yRVlMandzdzlaYmJhTVJ5QTNvSndSVlA0dkJNa2RtYko4aF9nZUJmandTQldGV3FBZnY5MUViNDNzTXBRd0dScEXSAWBBVV95cUxNZmdlR2RZZkRHM2YzZ1AtcEZCeTBzS241RGcyVXdDV3g5cW1pUFBNRDBzanNGY25TTURvdHJydHlSWVhVaHVobElkdnR4ZHcxUGNRdm8yME0tWGdRMEFzZTQ?oc=5" target="_blank" rel="noopener"><span class="t">[코스피·코스닥 전 거래일(23일) 주요공시]</span><span class="m">연합뉴스<span class="tm"> · 06:05</span></span><span class="tm2">06:05</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE1EY1prQ3dHMzF0ZW9WOUp4cmh3OW5mM0h3YXdPdklLOUFxUHFQTm5HdG1oY0FEYVE5OGRHb1pQZmFzWmU5Q0xiVGFtTl9IOWFacERwZjZqYk9EWk4zZnZHVDEzbUd1SEJRb21DTjZDX1BLTVZzMG40bdIBeEFVX3lxTE1EY1prQ3dHMzF0ZW9WOUp4cmh3OW5mM0h3YXdPdklLOUFxUHFQTm5HdG1oY0FEYVE5OGRHb1pQZmFzWmU5Q0xiVGFtTl9IOWFacERwZjZqYk9EWk4zZnZHVDEzbUd1SEJRb21DTjZDX1BLTVZzMG40bQ?oc=5" target="_blank" rel="noopener"><span class="t">코스피·코스닥 상승 출발, 원·달러 환율 소폭 하락</span><span class="m">뉴시스<span class="tm"> · 09:18</span></span><span class="tm2">09:18</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBlOUdiX3lsRGluRkVrQUhGeU4yUnlJNllpVXBMZXdFT19wZm95Smw1QzRxQzl3UmlZYk9hYUFfbDQwNlhDVjhoelBYcVJaYXJzZFBOUGFHV1hFcnhySEVmbDhtdC1KVllFUUE?oc=5" target="_blank" rel="noopener"><span class="t">의료·정밀기기株의 두 얼굴···코스피·코스닥 수익률 82%p 벌어졌다</span><span class="m">뉴스웨이<span class="tm"> · 11:27</span></span><span class="tm2">11:27</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE81ak56MDM1d1lfdk4xaWh3QVZjNzEwRTk4dDRmT3lNX0JIOXdiTlRXYnJueUl4T2JIU0h5dW5kZmsxTTJkTXlQdDdGLVVaSlo3WXZLQkR2Ujhpd0NrWHpTTnk0c0FpbDAzWmVUWURxV0VFWk9rY2fSAXZBVV95cUxPRVNYVEFycExrUnl6NTNtVkl5Smxhb2RJbTU5ZWJEaVlOZHZfOXRRUE5JdUV0X0JsYkpkdk9pVTVNZW5KZDBEMVNud0I4TkcyZ3dGcmpiWDlGelJLNVcyZi1jSEtKVFJVZmNnd0VwNmw1UzE0RlJ3?oc=5" target="_blank" rel="noopener"><span class="t">코스피, 미국 반도체 수출 규제 우려 완화되자 1%대 상승 출발</span><span class="m">MBC 뉴스<span class="tm"> · 09:43</span></span><span class="tm2">09:43</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE5BZ2FLVDZZTTd0WXpUV3R2R2FvV3R1aVljMUxsd09jS21GZXh6RmVSQVAyQW02RVozbzZEcVhWdXJ0cG44VG85OW9aU1R2d1dGTjU2RC1FRGh1V0NFbVdzRjlSZk1fWGxMZ0VPakFQempMQQ?oc=5" target="_blank" rel="noopener"><span class="t">코스피, 1.34% 상승 출발…장 초반 5260선 유지</span><span class="m">인더스트리뉴스<span class="tm"> · 09:31</span></span><span class="tm2">09:31</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFAxUXJ3bGNSdzNWMXlxVzZ3NE9tZWZrZUNXQS01Zy0wS3dFUFdNN1lURW85Z01zWHJXNHE1U0lHNGcxV01hMEZMa2xVYkNfdl9kbkMzaU5fU1hVZw?oc=5" target="_blank" rel="noopener"><span class="t">기관이 떠받친 코스피…크리스마스 앞두고 이틀 연속 반등</span><span class="m">한국경제<span class="tm"> · 11:23</span></span><span class="tm2">11:23</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTFBUcEZKSFRwTVhNY1RfTlVfbExVdzV5RFA4ZlRmZnpYOG5feEg2YzNSdFlodDRfa3lXSS1xR0lRbUpmRHp3TkZRSmFJT3hBN1JCTHFWTE1aZ01vUzFkTll4N1VtekszaHJC0gFuQVVfeXFMUDU1R2drMVEzR2lpaVByc3NhMG1OYUZ2cnpqQUtULTZ0aEswWHh1akxCSkZxUXk2WlhHalBMSVBMNFZiWE45cWZJdTVtZjAyZ3V1V09BQ3FhMS1Wd0ctRVVvVkhuNmM2WVFkZTRiWWc?oc=5" target="_blank" rel="noopener"><span class="t">코스피·코스닥 동반 상승 출발…삼전닉스 1%대↑</span><span class="m">머니투데이<span class="tm"> · 09:14</span></span><span class="tm2">09:14</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1aRHdncWFUMkJ5aERXSEk3cWtlTW1Ld0tKWGF1NlFHUHlWOEdITEpxZlRjQXctSW9sUlk5Rm1fcVo0QUE5NE9iVU5iV3F6XzFoLUVudV9MX21ObEFkZFRnNS1IODlvX1R1N0E?oc=5" target="_blank" rel="noopener"><span class="t">미·중 휴전 연장에 코스피 강세 유지…코스닥은 약보합 전환</span><span class="m">www.moneystorm.kr<span class="tm"> · 10:42</span></span><span class="tm2">10:42</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Yc0Q1UWFnZ2MtMmtZanVXNG9QQ1o3M0lkZnRkR2RkTmQwaWFnQVBOcGN1MXhJNldwM1V4dWNmZk04cDh6RFNJYy1tNGVUM241RUV2NG9sOWUtYlHSAWBBVV95cUxOWERhT0tzejZBek1RZnJ2Y1NpUTlJTk1LZWRJeUt5eFV4VkQ4dnF6SHR4MTlsYmtDaFM3UnZva0EyWElzd1NFM1RvVnBFRmtZWUxFcFNiYVI3U1hGWUdMZjA?oc=5" target="_blank" rel="noopener"><span class="t">코스피, 개장초 1% 상승 출발…코스닥도 강세</span><span class="m">연합뉴스<span class="tm"> · 09:05</span></span><span class="tm2">09:05</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE5iRlJybmJIaWhrOFRnVVBuamIycG1WWG5XeXFENjNyLUFGWWE4bEdoZmwxWmVoT0ItOGowUHB4MEk0OUJoLVVMbm4xZkZxLTVHWW5zazFnRlpWa3kxSUwxWlB6X0JrelozXzNQNV94VTdvQQ?oc=5" target="_blank" rel="noopener"><span class="t">코스피, 기관 매수에 0.97% 상승...코스닥은 하락</span><span class="m">한양경제<span class="tm"> · 12/23 16:29</span></span><span class="tm2">12/23 16:29</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Edm8xUXp1SWJtdTVsd2E5MWlpMUlzQ25Oalc2S3dDWGhIdVpiQTNJdUlxaE1TcHY5S3pfWDB6eTQzUWVNbE9JcktUa3J1R3NpYndVSURQTDYtS2wzSGYwRXhKSW1vaUtl0gFsQVVfeXFMUGxFWTdXNDFrMG54QkI3dU1DX2tyNWR4SFVMTDJSYmNMUmtzNVE4aHhSaDBOWnY1bzRzektmMzNzdzVubG9XY0F2VEZkVFRsNHVnZXJwRWZwZk5jRllxOVVPQVpzS0FnVUlsU0tj?oc=5" target="_blank" rel="noopener"><span class="t">코스피, 상승 출발…삼성전자·SK하이닉스 강세</span><span class="m">필드뉴스<span class="tm"> · 09:11</span></span><span class="tm2">09:11</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB6QlJ3LTRXdm42V3ZkUTJtNHZ5RVhib1Q2a3NldW1STUNSQ0VrdTlkZHhfajA2eFNqQUFLSFYyT0QzUmFXTGNJa1dwMnZIZ0NNR202aG4waDVILUFBVjBwVnlUb0ZxajQ?oc=5" target="_blank" rel="noopener"><span class="t">[속보] 코스피, 1.34% 오른 5,293.32 개장</span><span class="m">연합뉴스TV<span class="tm"> · 09:13</span></span><span class="tm2">09:13</span></a></li>
+</ol><button type="button" class="morebtn" data-n="6">더보기 6개</button></section>
+<section><h2>반도체<span>12</span></h2><ol>
+<li><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTFB2dV9JYktaS2RiY0xEOVM4UG53VG4zaTV6NlZyS016dno2MHRLR3Nod0Z3WWF3enhiNmpQR0dUYlYyVmEzQ2lUcTFPZzNKMTdGaGtQTlRaamFSUUsyYldEM2dFbFNLcXdtd0F30gFvQVVfeXFMT180Sm9OTW92TUhjbkNtSHZRdGpUazdjUlpxdzB0eWVhb0laWkN2WU04RGUxc0tXT2RGelNGbTBUR2Z0Sjl0VWt2c1V3MGlmWUFEcXNlblR6bEJVemRDX2hoekk2cTI4SkRYY18ycUpZ?oc=5" target="_blank" rel="noopener"><span class="t">트럼프, 대중 반도체 수출통제법 제동…“반도체 주가 크게 떨어질 것”</span><span class="m">뉴스로드<span class="tm"> · 08:44</span></span><span class="tm2">08:44</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5rR1hPSEhXLXNxc05QdVNWOU5sOTlaTWpKYlpaWl9aRUVScG5TcmpEVHBIcDdhS0xuRlRyNDB3Z0FzSDhoMUpRTEFkbVd2X0lrekVEZjBvazROeGVUOWxrekNiWld1a3lOMEFr?oc=5" target="_blank" rel="noopener"><span class="t">하나마이크론, 후공정 구조적 성장에 주가 회복 '시동'…&quot;반도체 사이클 의구심은 과도&quot;</span><span class="m">프라임경제<span class="tm"> · 08:11</span></span><span class="tm2">08:11</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTFA0QUo5THpzZWx6dDB6bUZMcG43MzRnSDFrVndPUVNYM05HY0JHNXBRU1IxR1VLbVJTbUV2cFd2UzQxVlplRVlXczBRMk5iZ3dJM1ozZ2gxUkRMUHhr?oc=5" target="_blank" rel="noopener"><span class="t">한미반도체 주가 상승 중</span><span class="m">아시아뉴스통신<span class="tm"> · 09:30</span></span><span class="tm2">09:30</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE5XVUVtNmRxUDZtVkE5RDFYa3ZfZ2lkd0hvODVNZU8wQWZ1N2NaclpNTlVyN1FZS2ZzUmpwdUtuVmNrcGQ3N1NHRl83U2s1U1lBM1BoV1ZiYTdJYkZyMTBVcw?oc=5" target="_blank" rel="noopener"><span class="t">美 AI 반도체 기업 신용등급 하향…주가 회복 기다리고 싶은데 상환일은 코앞</span><span class="m">아시아경제<span class="tm"> · 09:53</span></span><span class="tm2">09:53</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBJWEY5MlhPODAwbXhQLUI5dUpZQ0ZXTXV3ZGNPVkxDS2tJajZpSEpyWkhiYjE1cERXLXpmcHRHT2d4NlhnTUxFaG9hZUQzd0plN1JFUk5rU2Fqdw?oc=5" target="_blank" rel="noopener"><span class="t">'美·中 휴전 연장'이 살린 연말 랠리…반도체·사이버보안株 오름세</span><span class="m">한국경제<span class="tm"> · 08:48</span></span><span class="tm2">08:48</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE5kQ1pHSllVZjdOdkdOMlp5eHJhT0d4SlM4ZzNmX1pxNkxYX0ZiRzdNWFpOQ2NrT1huYkl6ZDM4VTdSclc4aC1KbzVlUzRDNE8xZUE?oc=5" target="_blank" rel="noopener"><span class="t">내년 삼전닉스 260조 주주환원 전망 … 코스피 수급 판이 바뀐다</span><span class="m">매일경제<span class="tm"> · 04:50</span></span><span class="tm2">04:50</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Tc1d2a21HblBJN015OXdaSVljQUxjN3FTeW9mTUNlMU50OEdKTHhpNmhBTzBkcVI1UlBfOXJhSjNwQk4yVXg1MmQtT1d2MFdZ?oc=5" target="_blank" rel="noopener"><span class="t">시티, 내년 S&amp;P500 8300 전망…반도체 실적 둔화에도 주가 반등 가능</span><span class="m">블루밍비트<span class="tm"> · 06:41</span></span><span class="tm2">06:41</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE9nNEdHTlpjbzZ5YzhGb1N0VWwyOTZWVVphaGljTFpta2w3NlkzVXlicW5aLXg4bWFBb2tvQlh0RU1wLUFHLWdrZ1E5OFRGY3BQbTE4c09R?oc=5" target="_blank" rel="noopener"><span class="t">SK하이닉스, AI·반도체에 13조 쏟는다…주가 120만원까지 치솟아</span><span class="m">위키트리<span class="tm"> · 10:14</span></span><span class="tm2">10:14</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTFBsdnI5VmJLajJzT2pYRHc4bzFyU3hzSFBidjV4dmhMNjBYZWFoNldSSW1Zck8tR1BiRng4RDl2WjlHWjZnSEwwREdYWkFHMlVVcFZYR3hxT0RoNm9GTDRQMHRWZG1ISFdYSDJvMVVR?oc=5" target="_blank" rel="noopener"><span class="t">엔비디아 하루 만에 4.36% 급반등…삼성전자·SK하이닉스 오늘 다시 날아오를까</span><span class="m">데일리25<span class="tm"> · 10:12</span></span><span class="tm2">10:12</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1JVjJlaDRGZEhNNk5xeXI0ZHpjcFppcWc1YXZEQVh4dzdsYS1kZGhWM2E3Q21mNXdLb2xPTEtKMXFmcnJydnlpYlFqVmFza0ZiTFp2N1RDd3dBVVhwbGFFNk5yRUJXYzM4OTlUSmU5ckFyQU0?oc=5" target="_blank" rel="noopener"><span class="t">트럼프 &quot;대중 수출 제한, 반도체 주가 끌어내릴 것&quot;…거부권 행사 여부 주목</span><span class="m">마켓인<span class="tm"> · 12/23 20:25</span></span><span class="tm2">12/23 20:25</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE1uQXNKN3RYQmR5YTFURjBiYjJJME93RDFKeFJ3Zm1zaXdDUnphSUllMGJUX2dMT3psQ0xlQjNTWmJOSHdsS0thSDdTek5OSVRvQnMzWWxsQTNwbFNaWHFPWjg1RU5RY1JDdW5HZk9UUXJZZw?oc=5" target="_blank" rel="noopener"><span class="t">삼성전자·SK하이닉스 주가 향방…미국 반도체 규제에도 메모리 공급 부족</span><span class="m">톱스타뉴스<span class="tm"> · 07:00</span></span><span class="tm2">07:00</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNWG9RY0pkT1RJQ3NRUS15dURZcGVsbGdfcDhueGdGOEh0Q0tHc2IwQXF6OW1ZaDRfQzJQd1NfbGVjaF9BTDhlek1TS2JOWUNXMFBNODJNX1lKNW9nQk5keXFOaXRCMFppcVFMaU9YbnRqUG9mOWRvWnFHXzdXaDhNNg?oc=5" target="_blank" rel="noopener"><span class="t">ASML, 美 반도체 수출규제 대응 로비 추진…주가 반등</span><span class="m">이데일리<span class="tm"> · 05:21</span></span><span class="tm2">05:21</span></a></li>
+</ol><button type="button" class="morebtn" data-n="6">더보기 6개</button></section>
+<section><h2>환율 · 금리<span>12</span></h2><ol>
+<li><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBDV3NWZXZwalcwVHh1YWdxMm1pdXFZYzc3eGFPXzdISWQ4YkxHQmNEdkxUbXczSGxhTnkwVkxScXhtNzVsSXI0RVhCQ1BhR0FHaVl4UG1mQXFucXA5ZE81bHJQNVZ6VDZxMXc?oc=5" target="_blank" rel="noopener"><span class="t">원달러 환율 1338.9원 마감…WTI 3.62% 하락</span><span class="m">중기이코노미<span class="tm"> · 09:59</span></span><span class="tm2">09:59</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1pU1FMR1o2UjdCUzNlWWdsTkIyaUs1ZjZTMGs5cEFZUnFxQTRDM1BzelphMWo1X0p0UzJrZU5pejZmUG5RYWJIMnNfaGgxS2pnZzhEbUtNV3U4NVdZb0E?oc=5" target="_blank" rel="noopener"><span class="t">환율, 1330원대 중반으로 하락…달러 강세에도 원화 선방</span><span class="m">뉴스투데이<span class="tm"> · 09:19</span></span><span class="tm2">09:19</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE5VV3BRRjhKNzdkcnJWUThqVXNtSEpZbDBYU2NndE4xXzFCUWNXREVkU05qd2pfQ2NmaUVEUmFKTjQ3dUQ5VWtVSzlNOUdPMzc1bjJFOV9sa0t3Q1JxaGdZ?oc=5" target="_blank" rel="noopener"><span class="t">원·달러 환율, 1337.0원…달러, 美 인플레이션 경계에 상승</span><span class="m">조세일보<span class="tm"> · 07:59</span></span><span class="tm2">07:59</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE15SVFvdHRpUndNaFhuNjJrd05GWjE5UEVfQVJNcXJtNE1RMy1OTTlCaGluLW8wZW4yZ0loRFd2ZGVTelpmTjAwekhmdWZwdWU1T0hZbU1VcnZoeGN3cS1BMVFFVEFLRE5SQUo0cGZYUVVhQQ?oc=5" target="_blank" rel="noopener"><span class="t">달러, 물가 압력·성장 호조에 강세…장중 상승폭 축소</span><span class="m">KB Think<span class="tm"> · 06:25</span></span><span class="tm2">06:25</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LU01DMGYyREV4MWNnQUZQVlFXbDF4WVNXeWtEQ0FNM0ZJWnpoc3RwVFU2Xzlic0VsdXJSX0RnV1EwY1dkVkd1R010VmF0dU9wR3ZmRVRWRC1PcHBDSWFXMtIBeEFVX3lxTE1hNkJ6N2E0ZE9WcE1weFZVUHJyQUVWNnVPTU9XVjZuTXB3TUtaNEMwcFk1NnY3OHFETngxblVXNUVhaUM5TFhQc0ZIaVFBX2p4WHBjSFM5TWZRWk9SaWdEbXJLbUhqRVY4bWtUSXlORXNjSTdKb0lxeg?oc=5" target="_blank" rel="noopener"><span class="t">엔화, 美 내달 금리인상 전망에 1달러=161엔대 후반 하락 출발</span><span class="m">뉴시스<span class="tm"> · 10:23</span></span><span class="tm2">10:23</span></a></li>
+<li><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1jQ3FCeVlLSDNENFlWVTJEQmo4dlV2XzBlcUxscnVPcllmQ0dsLXF2UjB6Zm5xM0lYVGFHb1p0bDdZRmF3a3RMcFgwY2pZMDJCUHZZU2hpZ1VZaXRrazRmVVdiQlBHX2dU?oc=5" target="_blank" rel="noopener"><span class="t">12월 23일, 시장금리·환율 관망세</span><span class="m">데일리팝<span class="tm"> · 12/23 18:00</span></span><span class="tm2">12/23 18:00</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKbFRVVTJLTHRsY1VjNW5qbEZyNEk5QWEzbEJPMTF6VmRfeXl6R2VzdV83WXgxSkFEYlBKc3MtTHphU3hDR1E0ZVJ0UHdHTkh3Rm1MbU5HZGc2UQ?oc=5" target="_blank" rel="noopener"><span class="t">금리 세 번 올려도 추락한 엔화…내년 전망 &quot;145엔VS170엔&quot; 극과극</span><span class="m">한국경제<span class="tm"> · 12/23 22:14</span></span><span class="tm2">12/23 22:14</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE5CT1FXYTcwcy1pQWdnalVJa1AwREZybGEzc1VlaU5XVHRTYkctejhSV1VmalJCLW9xNGkxbmJkZlBEalZPQUduNVNDR1llZVg5TGFBUmF0THFwQkJiX1hCSUtnQXlCdTVvbm9OVVpTTzY?oc=5" target="_blank" rel="noopener"><span class="t">미 달러화 강세…美 PCE 발표 앞두고 금리 인상 경계</span><span class="m">연합인포맥스<span class="tm"> · 00:10</span></span><span class="tm2">00:10</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPR3lhS29odDRrSlZrUVI1UjNPQ25Td1NwMS1FWnhCWVZITGVsM0Z1d3l0QmNCQ1VxSW05UFVleV9MckhNbGF5b0x4aVZiYUFkYTdDMG5jU2czVHN0bENyRHZFXzQtQ1FXV3FnOHg4ZFhUa3JPY3VBcVpzSWtwRXp3cDdneGw2eXZta016N01tZmU5SDRJ?oc=5" target="_blank" rel="noopener"><span class="t">일본 금리 신호에 닛케이 −1.3%, 엔캐리 청산 오면 한국은? 2024년 8월엔 코스피 하루 −8.8%</span><span class="m">네이버 프리미엄콘텐츠<span class="tm"> · 12/23 18:10</span></span><span class="tm2">12/23 18:10</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFByeGhCVXpiejFtNDZrUVlsVWNDTGktaks3bkEyYm95eDRvRHdTMElOMktsdHRfNDNNUG1fQUdTWGZkRHMyTVJUeDM1ampFR28wZlFWZWdZRkd1ODNJR2MtYVp6WjFJOENVSllySNIBcEFVX3lxTFBOdVZPcVVJbmtQUDVFdG1IalZ4Ty1XdmtvbkUxYVBWd0wzZkhUVkdLOGRHeTdjOVdNdTZjLWNRMHBIa09QUktyc2ZwOTUza3lYUW5Ha2g0ZUFhX0otYldpSE9WWEdxTzYxSWx0WkNSMWg?oc=5" target="_blank" rel="noopener"><span class="t">3천600달러 밑돌던 금값 ‘반등’…국내 금 0.75% ↑</span><span class="m">남도일보<span class="tm"> · 09:14</span></span><span class="tm2">09:14</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxQY2dsVTFkQ2ZjcnN5U1I5N0VlVDN5Y09HeHRnR2s5WTBnYWdCNVVvTHlrS25QWUJFUUY1T0V1dnlSdzlWanItaTV4N2JhRlNfdUQ1dkJWVDhXYWdJSTR6YWJzWlFxYlo5WUxha2FzSnd4V2xmWmRTQ1ZmVTVySEo2Y295ZnBXeVQzVVFZRTBvaGtnT2FlWjFYSHZoaThOSWREcElpRGx5NTd6c1RFaDAwQWxlSjA3VzlhQWIzajQzdjdkYTBfUjBkM3JXUFBSSWlqNEE3REdncTRob2t1QVd5akdJRQ?oc=5" target="_blank" rel="noopener"><span class="t">원·달러 환율, 오전 9시 기준 1337.7원</span><span class="m">데일리안<span class="tm"> · 09:33</span></span><span class="tm2">09:33</span></a></li>
+<li class="more"><a href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE5uUm9ad2NuUjZSOHpfS0cyM3lxZFhPa2RCeVFxYkszb1pYVkxxUThDenBOeHBubXp4YjZMcjM3VDNlNk9nLTJkSlgzdWJlUWlBZTBGeXpuTjg?oc=5" target="_blank" rel="noopener"><span class="t">긴축 우려에 국채금리 5%·강달러⋯금은 3600달러선 회복</span><span class="m">블록미디어<span class="tm"> · 06:44</span></span><span class="tm2">06:44</span></a></li>
+</ol><button type="button" class="morebtn" data-n="6">더보기 6개</button></section>
+</div>
+<footer>구글 뉴스 검색 결과의 제목을 모은 페이지예요. 제목을 누르면 기사로 이동해요. 최근 7일만 보관해요.</footer>
+</main>
+<script>
+(function(){
+  var bs=document.querySelectorAll('.view button');
+  function set(v){
+    document.body.classList.toggle('compact',v==='compact');
+    bs.forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+    try{localStorage.setItem('view',v)}catch(e){}
+  }
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.v)})});
+  set(document.body.classList.contains('compact')?'compact':'card');
+  document.querySelectorAll('.morebtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var sec=b.closest('section'), open=sec.classList.toggle('open');
+      b.textContent=open?'접기':'더보기 '+b.dataset.n+'개';
+    });
+  });
+})();
+(function(){
+  var el=document.getElementById('stock-data'); if(!el) return;
+  var D=JSON.parse(el.textContent);
+  var NS='http://www.w3.org/2000/svg';
+  function fmt(v,kr){return kr||v>=1000?Math.round(v).toLocaleString('ko-KR'):v.toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function pad(x){return (x<10?'0':'')+x}
+  function kst(t){return new Date((t+9*3600)*1000)}
+  function lab(t,intra){var d=kst(t);return intra?pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()):(d.getUTCFullYear()%100)+'.'+pad(d.getUTCMonth()+1)+'.'+pad(d.getUTCDate())}
+  function slice(s,r){
+    if(r==='1d') return {pts:s.i.length?s.i:s.d.slice(-2), base:s.p, intra:!!s.i.length};
+    var n={'1m':22,'3m':66,'1y':9999}[r]; var pts=s.d.slice(-n-1);
+    return {pts:pts, base:pts[0][1], intra:false};
+  }
+  function draw(card,s,r){
+    var o=slice(s,r), pts=o.pts, base=o.base, last=pts[pts.length-1][1];
+    var cls=last>base?'up':last<base?'down':'flat';
+    var col=getComputedStyle(document.documentElement).getPropertyValue(cls==='up'?'--up':cls==='down'?'--down':'--sub').trim();
+    var px=card.querySelector('.px'), chg=card.querySelector('.chg');
+    var latest=s.i.length?s.i[s.i.length-1][1]:s.d[s.d.length-1][1];
+    var dc=latest-s.p, dp=dc/s.p*100;
+    px.textContent=fmt(latest,s.kr);
+    px.className='px '+(dc>0?'up':dc<0?'down':'flat');
+    chg.className='chg '+(dc>0?'up':dc<0?'down':'flat');
+    chg.textContent=(dc>0?'▲':dc<0?'▼':'')+fmt(Math.abs(dc),s.kr)+' ('+(dp>0?'+':'')+dp.toFixed(2)+'%)';
+    var box=card.querySelector('.chart'), W=box.clientWidth||600, H=box.clientHeight||150, P=6;
+    var vals=pts.map(function(p){return p[1]}).concat([base]);
+    var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals); if(mx===mn){mx+=1;mn-=1}
+    function X(i){return pts.length<2?W/2:i*(W-2)/(pts.length-1)+1}
+    function Y(v){return P+(mx-v)*(H-2*P)/(mx-mn)}
+    var d='';pts.forEach(function(p,i){d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)});
+    var old=box.querySelector('svg'); if(old) old.remove();
+    var svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('preserveAspectRatio','none');
+    var gid='g'+card.dataset.i+r;
+    svg.innerHTML='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".22"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>'
+      +'<line x1="0" x2="'+W+'" y1="'+Y(base).toFixed(1)+'" y2="'+Y(base).toFixed(1)+'" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/>'
+      +'<path d="'+d+'L'+X(pts.length-1).toFixed(1)+' '+H+'L'+X(0).toFixed(1)+' '+H+'Z" fill="url(#'+gid+')"/>'
+      +'<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
+      +'<line class="cx" y1="0" y2="'+H+'" stroke="currentColor" stroke-opacity=".35" visibility="hidden"/>'
+      +'<circle class="cd" r="3.5" fill="'+col+'" visibility="hidden"/>';
+    box.insertBefore(svg,box.firstChild);
+    var ax=card.querySelectorAll('.axis span'); ax[0].textContent=lab(pts[0][0],o.intra); ax[1].textContent=lab(pts[pts.length-1][0],o.intra);
+    var tip=box.querySelector('.tip'), cx=svg.querySelector('.cx'), cd=svg.querySelector('.cd');
+    function move(e){
+      var rect=box.getBoundingClientRect(), x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+      var i=Math.max(0,Math.min(pts.length-1,Math.round((x-1)/((W-2)/Math.max(1,pts.length-1)))));
+      var sx=X(i)*rect.width/W;
+      cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cx.setAttribute('visibility','visible');
+      cd.setAttribute('cx',X(i));cd.setAttribute('cy',Y(pts[i][1]));cd.setAttribute('visibility','visible');
+      tip.style.display='block';tip.style.left=Math.max(40,Math.min(rect.width-40,sx))+'px';
+      tip.textContent=lab(pts[i][0],o.intra)+'  '+fmt(pts[i][1],s.kr);
+    }
+    function hide(){tip.style.display='none';cx.setAttribute('visibility','hidden');cd.setAttribute('visibility','hidden')}
+    box.onmousemove=move; box.ontouchstart=move; box.ontouchmove=move; box.onmouseleave=hide; box.ontouchend=hide;
+  }
+  var cards=document.querySelectorAll('.stock');
+  cards.forEach(function(card){
+    var s=D[+card.dataset.i], bs=card.querySelectorAll('.tabs button'), cur='1d';
+    function pick(r){cur=r;bs.forEach(function(b){b.classList.toggle('on',b.dataset.r===r)});draw(card,s,r)}
+    bs.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.r)})});
+    pick('1d');
+    card._redraw=function(){draw(card,s,cur)};
+  });
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){cards.forEach(function(c){c._redraw()})},150)});
+})();
+</script>
+</body>
+</html>
